@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="styles.css">
 <noscript><style>
   .reveal { opacity: 1; transform: none; }
+  .palette { display: none; }
   @media (max-width: 899px) {
     .site-head { position: static; }
     .menu-btn { display: none; }
@@ -44,6 +45,9 @@
       var saved = localStorage.getItem('theme');
       var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+      var palettes = ['navy', 'forest', 'claret', 'graphite'];
+      var palette = localStorage.getItem('palette');
+      document.documentElement.dataset.palette = palettes.indexOf(palette) > -1 ? palette : 'navy';
     } catch (e) {}
   })();
 </script>
@@ -83,6 +87,20 @@
     </nav>
 
     <div class="head__actions">
+      <div class="palette">
+        <button class="icon-btn" id="palette-btn" type="button" aria-label="Choose theme colours" aria-expanded="false" aria-controls="palette-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6h1.5a2.3 2.3 0 0 0 0-4.6h-.8a1.9 1.9 0 0 1 0-3.8h4.4A4.6 4.6 0 0 0 21.8 7.7C21.8 5.2 17.4 3.2 12 3.2Z"/><circle cx="8" cy="9.2" r="1"/><circle cx="11.6" cy="6.9" r="1"/><circle cx="15.4" cy="7.8" r="1"/></svg>
+        </button>
+        <div class="palette__menu" id="palette-menu" hidden>
+          <p class="palette__label">Theme colours</p>
+          <div class="palette__grid" role="group" aria-label="Theme colours">
+            <button class="swatch" type="button" data-palette="navy" aria-pressed="true"><span class="swatch__dot swatch__dot--navy" aria-hidden="true"></span>Navy<span class="swatch__check" aria-hidden="true">✓</span></button>
+            <button class="swatch" type="button" data-palette="forest" aria-pressed="false"><span class="swatch__dot swatch__dot--forest" aria-hidden="true"></span>Forest<span class="swatch__check" aria-hidden="true">✓</span></button>
+            <button class="swatch" type="button" data-palette="claret" aria-pressed="false"><span class="swatch__dot swatch__dot--claret" aria-hidden="true"></span>Claret<span class="swatch__check" aria-hidden="true">✓</span></button>
+            <button class="swatch" type="button" data-palette="graphite" aria-pressed="false"><span class="swatch__dot swatch__dot--graphite" aria-hidden="true"></span>Graphite<span class="swatch__check" aria-hidden="true">✓</span></button>
+          </div>
+        </div>
+      </div>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M2.4 12h2.2M19.4 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
