@@ -10,11 +10,28 @@
   /* ---------- Theme ---------- */
   var toggle = document.getElementById('theme-toggle');
   var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var themes = { light: '#f7f4ec', dark: '#0e1116' };
+  var palettes = ['navy', 'forest', 'claret', 'graphite'];
+  var paperColors = {
+    navy: { light: '#f7f4ec', dark: '#0e1116' },
+    forest: { light: '#f5f4ea', dark: '#0e1310' },
+    claret: { light: '#f8f2f1', dark: '#120f12' },
+    graphite: { light: '#f5f4f2', dark: '#101215' }
+  };
+
+  function currentPalette() {
+    var name = root.dataset.palette;
+    return palettes.indexOf(name) > -1 ? name : 'navy';
+  }
+
+  function updateMetaColor() {
+    if (!themeMeta) return;
+    var pair = paperColors[currentPalette()] || paperColors.navy;
+    themeMeta.setAttribute('content', root.dataset.theme === 'dark' ? pair.dark : pair.light);
+  }
 
   function applyTheme(theme, persist) {
     root.dataset.theme = theme;
-    if (themeMeta) themeMeta.setAttribute('content', themes[theme] || themes.light);
+    updateMetaColor();
     if (toggle) {
       toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
     }
@@ -38,6 +55,67 @@
   if (!saved && media.addEventListener) {
     media.addEventListener('change', function (event) {
       applyTheme(event.matches ? 'dark' : 'light', false);
+    });
+  }
+
+  /* ---------- Theme colours ---------- */
+  var paletteBtn = document.getElementById('palette-btn');
+  var paletteMenu = document.getElementById('palette-menu');
+  var swatches = Array.prototype.slice.call(document.querySelectorAll('.swatch[data-palette]'));
+
+  function applyPalette(name, persist) {
+    var palette = palettes.indexOf(name) > -1 ? name : 'navy';
+    root.dataset.palette = palette;
+    swatches.forEach(function (button) {
+      var match = button.getAttribute('data-palette') === palette;
+      button.setAttribute('aria-pressed', String(match));
+    });
+    updateMetaColor();
+    if (persist) {
+      try { localStorage.setItem('palette', palette); } catch (e) {}
+    }
+  }
+
+  applyPalette(currentPalette(), false);
+
+  function setPaletteMenu(open) {
+    if (!paletteBtn || !paletteMenu) return;
+    paletteMenu.hidden = !open;
+    paletteBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  if (paletteBtn && paletteMenu) {
+    setPaletteMenu(false);
+
+    paletteBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      var open = paletteMenu.hidden;
+      setPaletteMenu(open);
+      if (open) {
+        var active = paletteMenu.querySelector('.swatch[aria-pressed="true"]');
+        if (active) active.focus({ preventScroll: true });
+      }
+    });
+
+    swatches.forEach(function (button) {
+      button.addEventListener('click', function () {
+        applyPalette(button.getAttribute('data-palette'), true);
+        setPaletteMenu(false);
+        paletteBtn.focus();
+      });
+    });
+
+    document.addEventListener('click', function (event) {
+      if (paletteMenu.hidden) return;
+      if (paletteMenu.contains(event.target) || paletteBtn.contains(event.target)) return;
+      setPaletteMenu(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !paletteMenu.hidden) {
+        setPaletteMenu(false);
+        paletteBtn.focus();
+      }
     });
   }
 
