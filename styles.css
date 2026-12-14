@@ -13,6 +13,8 @@
   --line: rgba(20, 22, 26, 0.14);
   --line-strong: rgba(20, 22, 26, 0.3);
   --accent: #1d4f7c;
+  --accent-soft: #8cc0f0;
+  --accent-deep: #1d4f7c;
   --shadow: 0 1px 2px rgba(20, 22, 26, 0.04), 0 14px 34px -20px rgba(20, 22, 26, 0.34);
 
   --serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
@@ -35,7 +37,63 @@ html[data-theme="dark"] {
   --line: rgba(238, 241, 245, 0.15);
   --line-strong: rgba(238, 241, 245, 0.32);
   --accent: #8cc0f0;
+  --accent-soft: #8cc0f0;
+  --accent-deep: #1d4f7c;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Theme colours ----------
+   Four palettes. Each one sets an accent and a light paper tint.
+   Navy is the default, so it needs no rules of its own. */
+html[data-palette="forest"] {
+  --paper: #f5f4ea;
+  --paper-2: #e9e8da;
+  --surface: #fffdf6;
+  --accent: #2c6a4a;
+  --accent-soft: #9fdcb8;
+  --accent-deep: #2c6a4a;
+}
+html[data-theme="dark"][data-palette="forest"] {
+  --paper: #0e1310;
+  --paper-2: #141a16;
+  --surface: #111713;
+  --accent: #86d3a4;
+  --accent-soft: #86d3a4;
+  --accent-deep: #2c6a4a;
+}
+
+html[data-palette="claret"] {
+  --paper: #f8f2f1;
+  --paper-2: #ece0df;
+  --surface: #fffbfa;
+  --accent: #7b2440;
+  --accent-soft: #f3a6b8;
+  --accent-deep: #7b2440;
+}
+html[data-theme="dark"][data-palette="claret"] {
+  --paper: #120f12;
+  --paper-2: #1a1518;
+  --surface: #161216;
+  --accent: #f0a0b4;
+  --accent-soft: #f0a0b4;
+  --accent-deep: #7b2440;
+}
+
+html[data-palette="graphite"] {
+  --paper: #f5f4f2;
+  --paper-2: #e8e7e4;
+  --surface: #fdfcfa;
+  --accent: #3f4a55;
+  --accent-soft: #c3ccd6;
+  --accent-deep: #3f4a55;
+}
+html[data-theme="dark"][data-palette="graphite"] {
+  --paper: #101215;
+  --paper-2: #171a1e;
+  --surface: #14171a;
+  --accent: #c3ccd6;
+  --accent-soft: #c3ccd6;
+  --accent-deep: #3f4a55;
 }
 
 /* ---------- Reset ---------- */
@@ -233,6 +291,59 @@ html[data-theme="dark"] .dot { background: #5ac08b; box-shadow: 0 0 0 3px rgba(9
 
 .head__actions { display: flex; align-items: center; gap: 0.5rem; }
 .head__cta { white-space: nowrap; }
+
+/* Theme colours picker */
+.palette { position: relative; }
+.palette__menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 140;
+  width: 214px;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.palette__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.55rem;
+}
+.palette__grid { display: grid; gap: 0.2rem; }
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.84rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.swatch:hover { background: var(--paper-2); border-color: var(--line); color: var(--ink); }
+.swatch[aria-pressed="true"] { border-color: var(--line-strong); background: var(--paper-2); color: var(--ink); }
+.swatch__dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 22, 26, 0.18);
+}
+.swatch__dot--navy { background: #1d4f7c; }
+.swatch__dot--forest { background: #2c6a4a; }
+.swatch__dot--claret { background: #7b2440; }
+.swatch__dot--graphite { background: #3f4a55; }
+.swatch__check { margin-left: auto; font-size: 0.7rem; color: var(--accent); opacity: 0; }
+.swatch[aria-pressed="true"] .swatch__check { opacity: 1; }
 
 .icon-btn {
   display: grid;
@@ -631,7 +742,7 @@ html[data-theme="dark"] .portrait__grid { opacity: 0.35; }
 }
 
 .finance__card {
-  --accent: #8cc0f0;
+  --accent: var(--accent-soft);
   align-self: start;
   padding: 1.5rem 1.4rem 1.6rem;
   border-radius: var(--radius);
@@ -639,7 +750,7 @@ html[data-theme="dark"] .portrait__grid { opacity: 0.35; }
   color: var(--paper);
   box-shadow: var(--shadow);
 }
-html[data-theme="dark"] .finance__card { --accent: #1d4f7c; }
+html[data-theme="dark"] .finance__card { --accent: var(--accent-deep); }
 .finance__label {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
@@ -936,7 +1047,7 @@ html[data-theme="dark"] .finance__card { --accent: #1d4f7c; }
 /* ---------- Contact ---------- */
 .contact {
   /* The panel is dark in the light theme, so use a light accent here. */
-  --accent: #8cc0f0;
+  --accent: var(--accent-soft);
   background: var(--ink);
   color: var(--paper);
   padding-block: clamp(4rem, 8vw, 6.5rem);
@@ -961,7 +1072,7 @@ html[data-theme="dark"] .finance__card { --accent: #1d4f7c; }
   position: relative;
 }
 /* The contact panel inverts, so keep its accent readable on a light panel. */
-html[data-theme="dark"] .contact { --accent: #1d4f7c; }
+html[data-theme="dark"] .contact { --accent: var(--accent-deep); }
 
 .eyebrow--light { color: color-mix(in srgb, var(--paper) 60%, transparent); }
 .contact__title {
@@ -1145,7 +1256,7 @@ html[data-theme="dark"] .contact { --accent: #1d4f7c; }
 
 /* ---------- Print ---------- */
 @media print {
-  .site-head, .mobile-menu, .toast, .hero__aside, .contact__actions, .site-foot { display: none !important; }
+  .site-head, .mobile-menu, .toast, .hero__aside, .contact__actions, .site-foot, .palette { display: none !important; }
   body { background: #fff; color: #000; }
   body::after { display: none; }
   .section { padding-block: 1.5rem; }
