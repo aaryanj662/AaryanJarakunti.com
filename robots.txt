@@ -1,0 +1,5 @@
+# Aaryan Jarakunti — personal site
+User-agent: *
+Allow: /
+
+Sitemap: https://aaryan-jarakunti-lynoku.freebuff.site/sitemap.xml
