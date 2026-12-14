@@ -1,0 +1,6 @@
+# Files built for the hosted site, not source.
+dist/
+# Logs and editor files.
+*.log
+.DS_Store
+node_modules/
