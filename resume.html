@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Résumé — Aaryan Jarakunti</title>
+<meta name="description" content="Finance-focused résumé of Aaryan Jarakunti, student at Stanton College Preparatory School, Jacksonville, Florida.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  /* Self-contained print page: these tokens and styles are duplicated on purpose,
+     so the résumé prints correctly without the site stylesheet. */
+  :root {
+    --ink: #14161a;
+    --ink-soft: #384048;
+    --muted: #5c626a;
+    --line: #dcd8cd;
+    --accent: #1d4f7c;
+    --paper: #fffdf8;
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, ul, li { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  body {
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+    background: #e7e3d8;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem clamp(1rem, 4vw, 2rem);
+    background: rgba(255, 253, 248, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .toolbar__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    color: var(--ink-soft);
+  }
+  .toolbar__back:hover { color: var(--accent); }
+  .toolbar__hint { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.02em; }
+  .toolbar__print {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--ink);
+    border-radius: 100px;
+    background: var(--ink);
+    color: #fffdf8;
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+  }
+  .toolbar__print:hover { background: #24272c; transform: translateY(-1px); }
+  .toolbar__print svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .page {
+    width: min(860px, calc(100% - 2rem));
+    margin: 1.5rem auto 3rem;
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    background: var(--paper);
+    box-shadow: 0 2px 4px rgba(20, 22, 26, 0.05), 0 24px 60px -30px rgba(20, 22, 26, 0.35);
+  }
+
+  /* ---------- Header ---------- */
+  .res-head { border-bottom: 2px solid var(--ink); padding-bottom: 1.1rem; }
+  .res-kicker {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .res-name {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 7vw, 3.3rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    margin-top: 0.35rem;
+  }
+  .res-role {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--ink-soft);
+    margin-top: 0.35rem;
+  }
+  .res-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.15rem;
+    margin-top: 0.85rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .res-contact a { text-decoration: none; }
+  .res-contact a:hover { color: var(--accent); }
+  .res-contact li { display: flex; align-items: center; gap: 0.35rem; }
+  .res-contact li + li::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--line);
+    margin-right: 0.5rem;
+  }
+
+  /* ---------- Body ---------- */
+  .summary {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    font-weight: 300;
+    line-height: 1.6;
+    margin-top: 1rem;
+    max-width: 82ch;
+  }
+
+  .block { margin-top: 1.4rem; }
+  .block__title {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.8rem;
+  }
+
+  .role { margin-bottom: 0.95rem; }
+  .role:last-child { margin-bottom: 0; }
+  .role__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.1rem 1rem;
+  }
+  .role__title { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.005em; }
+  .role__when {
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .role__org { font-size: 0.83rem; color: var(--ink-soft); margin-top: 0.02rem; }
+  .role__org em { color: var(--muted); font-style: normal; }
+  .role__text {
+    margin-top: 0.25rem;
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    max-width: 100ch;
+  }
+
+  /* ---------- Two-column lower section ---------- */
+  .cols { display: grid; gap: 1.5rem; }
+
+  .awards-list { display: grid; gap: 0.32rem; }
+  .awards-list li {
+    display: grid;
+    grid-template-columns: 4.4rem 1fr;
+    gap: 0.55rem;
+    font-size: 0.83rem;
+    font-weight: 300;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+  .awards-list li span:first-child { font-size: 0.72rem; font-weight: 500; color: var(--accent); padding-top: 0.08rem; }
+  .awards-list li b { font-weight: 500; color: var(--ink); }
+
+  .skills { display: grid; gap: 0.55rem; }
+  .skills__row { display: grid; gap: 0.05rem; }
+  .skills__label { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .skills__val { font-size: 0.83rem; color: var(--ink-soft); font-weight: 300; }
+
+  @media (min-width: 700px) {
+    .cols { grid-template-columns: 1fr 1fr; gap: 2.2rem; margin-top: 1.4rem; }
+    .cols > .block { margin-top: 0; }
+    .skills--cols { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  }
+
+  @media (max-width: 520px) {
+    .toolbar__hint { display: none; }
+    .res-contact { flex-direction: column; gap: 0.15rem; }
+    .res-contact li + li::before { display: none; }
+  }
+
+  /* ---------- Print ---------- */
+  @page { size: Letter; margin: 10mm 12mm; }
+
+  @media print {
+    body { background: #fff; font-size: 9.2pt; line-height: 1.33; }
+    .toolbar { display: none !important; }
+    .page {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      box-shadow: none;
+    }
+    .res-head { padding-bottom: 5pt; }
+    .res-name { font-size: 23pt; }
+    .res-role { font-size: 10pt; }
+    .summary { margin-top: 5pt; font-size: 9pt; }
+    .block { margin-top: 5.5pt; break-inside: avoid; }
+    .awards-list { gap: 0.22rem; }
+    .block__title { margin-bottom: 4pt; }
+    .role { margin-bottom: 3.2pt; break-inside: avoid; }
+    .role__title { font-size: 9.5pt; }
+    .role__org, .role__text { font-size: 8.5pt; }
+    .awards-list li { font-size: 8.5pt; }
+    .skills__val { font-size: 8.5pt; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 14pt; margin-top: 7pt; }
+    a { text-decoration: none; color: inherit; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <a class="toolbar__back" href="index.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    Back to site
+  </a>
+  <span class="toolbar__hint">Print to Letter</span>
+  <button class="toolbar__print" type="button" onclick="window.print()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    Save as PDF
+  </button>
+</div>
+
+<main class="page">
+  <header class="res-head">
+    <p class="res-kicker">Résumé — 2026</p>
+    <h1 class="res-name">Aaryan Jarakunti</h1>
+    <p class="res-role">Student · Founder · Finance</p>
+    <ul class="res-contact">
+      <li>Jacksonville, Florida</li>
+      <li><a href="mailto:aaryanj662@gmail.com">aaryanj662@gmail.com</a></li>
+    </ul>
+  </header>
+
+  <p class="summary">
+    Student at Stanton College Preparatory School (GPA 3.9) with a focus on finance.
+    Competes in FBLA Securities and Investments, manages a robotics team budget and
+    grants, and runs VYBE, an online clothing business. 113+ hours of community service.
+  </p>
+
+  <section class="block">
+    <h2 class="block__title">Education</h2>
+    <article class="role">
+      <div class="role__top">
+        <h3 class="role__title">Stanton College Preparatory School</h3>
+        <span class="role__when">Jacksonville, Florida</span>
+      </div>
+      <p class="role__org">GPA: 3.9</p>
+      <p class="role__org"><em>Finance preparation:</em> FBLA Securities and Investments; team budget, grants and sponsorship work.</p>
+      <p class="role__org"><em>Relevant coursework:</em> Physics, AP Precalculus, AP Computer Science Principles, AP Psychology, AP European History, AP Human Geography, English 2, Spanish.</p>
+      <p class="role__org"><em>Certification:</em> Anthropic Claude Code.</p>
+    </article>
+  </section>
+
+  <section class="block">
+    <h2 class="block__title">Experience</h2>
+
+    <article class="role">
+      <div class="role__top">
+        <h3 class="role__title">Securities and Investments</h3>
+        <span class="role__when">2026 — Present</span>
+      </div>
+      <p class="role__org">FBLA · Future Business Leaders of America</p>
+      <p class="role__text">Competed in a judged event on investment knowledge and decision-making.</p>
+    </article>
+
+    <article class="role">
+      <div class="role__top">
+        <h3 class="role__title">Founder — VYBE</h3>
+        <span class="role__when">2024 — Present</span>
+      </div>
+      <p class="role__org">Online clothing business</p>
+      <p class="role__text">Founded and run an online clothing business alongside school. The work covers products, customers and the cost side of a small shop.</p>
+    </article>
+
+    <article class="role">
+      <div class="role__top">
+        <h3 class="role__title">Business Team Member — Team Resistance</h3>
+        <span class="role__when">2025 — Present</span>
+      </div>
+      <p class="role__org">FIRST Robotics · Stanton College Preparatory School</p>
+      <p class="role__text">Find sponsorships, manage the team budget and pursue grants to fund the season. Competed at the FIRST Robotics qualifier in 2025–26.</p>
+    </article>
+
+    <article class="role">
+      <div class="role__top">
+        <h3 class="role__title">GenAI Analyst — HOLAN Recruiting Project</h3>
+        <span class="role__when">One-month project</span>
+      </div>
+      <p class="role__org">Pragma Edge, Inc. · AI automation company</p>
+      <p class="role__text">Worked on an AI-assisted recruiting workflow. Used generative AI tools for data analysis and candidate matching, and learned how AI supports real business needs.</p>
+    </article>
+
+    <article class="role">
+      <div class="role__top">
+        <h3 class="role__title">Science Olympiad</h3>
+        <span class="role__when">2023 — 2025</span>
+      </div>
+      <p class="role__org">Stanton College Preparatory School</p>
+      <p class="role__text">Built and tested devices for Wind Power and Flight. Placed four times across regionals and states.</p>
+    </article>
+
+    <p class="role__org" style="margin-top:0.45rem"><em>Athletics:</em> JV lacrosse (2026–present); middle school basketball, RCSA Intracoastal (2023–2025).</p>
+  </section>
+
+  <div class="cols">
+    <section class="block">
+      <h2 class="block__title">Awards &amp; competitions</h2>
+      <ul class="awards-list">
+        <li><span>2nd</span><span><b>Wind Power</b> — State Science Olympiad</span></li>
+        <li><span>2nd</span><span><b>Wind Power</b> — Regional Science Olympiad</span></li>
+        <li><span>5th</span><span><b>Flight</b> — Regional Science Olympiad</span></li>
+        <li><span>8th</span><span><b>Flight</b> — State Science Olympiad</span></li>
+      </ul>
+      <p class="role__text" style="margin-top:0.5rem">
+        Also: National Scripps Spelling Bee pre-county qualifier (2024), Academic Honor
+        Roll (2022–2025), Student of the Month (December 2024).
+      </p>
+    </section>
+
+    <section class="block">
+      <h2 class="block__title">Community service · 113+ hours</h2>
+      <ul class="awards-list">
+        <li><span>85 h</span><span><b>Ummid A Hope Foundation</b> — fundraising for underprivileged children</span></li>
+        <li><span>28 h</span><span><b>Pablo Creek Library</b> — event setup and visitor support</span></li>
+        <li><span>—</span><span><b>RCSA Intracoastal</b> — STEM expos and the international festival</span></li>
+        <li><span>—</span><span><b>Chet’s Creek</b> — event setup, including Easter events</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <section class="block">
+    <h2 class="block__title">Skills</h2>
+    <div class="skills skills--cols">
+      <div class="skills__row">
+        <span class="skills__label">Finance &amp; business</span>
+        <span class="skills__val">Market analysis, budget management, grant research, sponsorship outreach</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__label">Code &amp; AI</span>
+        <span class="skills__val">Python, generative AI tools, prompt design, structured data (XML/JSON)</span>
+      </div>
+      <div class="skills__row">
+        <span class="skills__label">Tools</span>
+        <span class="skills__val">Google Docs, Microsoft Word</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>
